@@ -1,5 +1,7 @@
 import tkinter as tk
 
+""" рекурсивний виклик через планувальник"""
+
 class MiniTimer:
     # This is the "Master Builder". It triggers when we write MiniTimer()
     def __init__(self, root):
@@ -19,10 +21,16 @@ class MiniTimer:
 
     # This is a method (what our object can do)
     def update_timer(self):
-        self.seconds += 1
-        self.label.config(text=f"{self.seconds} sec")
-        # Repeat after 1000 ms (1 sec)
-        self.root.after(1000, self.update_timer)
+        if self.seconds < 8:
+            self.seconds += 1
+            self.label.config(text=f"{self.seconds} sec")
+            # Repeat after 1000 ms (1 sec)
+            self.root.after(1000, self.update_timer)
+        else:
+            # 3. Якщо 600 сек пройшло, self.root.after не викликається.
+            # Ланцюжок переривається, таймер зупиняється.
+            self.label.config(text="Час вийшов!")
+    
 
 # Usage:
 window = tk.Tk()
