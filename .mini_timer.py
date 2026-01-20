@@ -1,30 +1,30 @@
 import tkinter as tk
 
 class MiniTimer:
-    # Це "Майстер-будівельник". Він спрацьовує, коли ми пишемо MiniTimer()
+    # This is the "Master Builder". It triggers when we write MiniTimer()
     def __init__(self, root):
-        # self — це посилання на конкретний екземпляр, який ми створюємо
+        # 'self' is a reference to the specific instance we are creating
         self.root = root 
-        self.root.title("Мій Таймер")
+        self.root.title("My Timer")
         
-        # Додамо стан (що наш об'єкт знає)
+        # Adding state (what our object knows)
         self.seconds = 0
         
-        # Створимо візуальний елемент (напис)
-        self.label = tk.Label(root, text="0 сек", font=("Arial", 20))
+        # Creating a visual element (label)
+        self.label = tk.Label(root, text="0 sec", font=("Arial", 20))
         self.label.pack()
         
-        # Запустимо дію
+        # Start the action
         self.update_timer()
 
-    # Це метод (що наш об'єкт вміє)
+    # This is a method (what our object can do)
     def update_timer(self):
         self.seconds += 1
-        self.label.config(text=f"{self.seconds} сек")
-        # Повторити через 1000 мс (1 сек)
+        self.label.config(text=f"{self.seconds} sec")
+        # Repeat after 1000 ms (1 sec)
         self.root.after(1000, self.update_timer)
 
-# Використання:
+# Usage:
 window = tk.Tk()
-my_timer = MiniTimer(window) # Створюємо об'єкт за нашим кресленням
+my_timer = MiniTimer(window) # Creating an object based on our blueprint
 window.mainloop()
